@@ -35,7 +35,7 @@ data.education  // [{ school, degree, start, end }]
 data.skills     // string[]
 ```
 
-All fields are strings (or arrays) and **any of them may be empty**. `start` and `end` are free text ("2021", "Jan 2021"…). An empty `end` means "present".
+All fields are strings (or arrays) and **any of them may be empty**. `profile.avatar` and `projects[].image` are either a full `https://` URL or an image uploaded to Land, like `/api/uploads/<id>`. Both work as an `<img src>`. `start` and `end` are free text ("2021", "Jan 2021"…). An empty `end` means "present".
 
 ### Step by step
 

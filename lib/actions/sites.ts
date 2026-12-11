@@ -1,6 +1,7 @@
 "use server"
 
 import { updateTag } from "next/cache"
+import { after } from "next/server"
 import { redirect } from "next/navigation"
 import { isValidObjectId } from "mongoose"
 import { z } from "zod"
@@ -8,6 +9,7 @@ import { connectDb } from "@/lib/db"
 import { Site } from "@/lib/models/site"
 import { requireUser } from "@/lib/session"
 import { siteTag } from "@/lib/sites"
+import { cleanupUploads } from "@/lib/uploads"
 import { portfolioSchema, siteNameSchema, slugSchema, emptyPortfolio, type PortfolioData } from "@/lib/schema"
 import { DEFAULT_THEME_ID, isThemeId } from "@/themes/registry"
 
@@ -95,6 +97,8 @@ export async function saveSite(
   if (!site) return { ok: false, error: "Site not found" }
 
   updateTag(siteTag(site.slug))
+  // Delete images this user uploaded but no longer uses, after responding.
+  after(() => cleanupUploads(user.id))
   return { ok: true, updatedAt: site.updatedAt.toISOString() }
 }
 
@@ -116,6 +120,9 @@ export async function deleteSite(id: string) {
 
   await connectDb()
   const site = await Site.findOneAndDelete({ _id: id, ownerId: user.id })
-  if (site) updateTag(siteTag(site.slug))
+  if (site) {
+    updateTag(siteTag(site.slug))
+    after(() => cleanupUploads(user.id))
+  }
   redirect("/dashboard")
 }

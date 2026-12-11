@@ -13,6 +13,25 @@ const url = z
   .max(500)
   .refine((v) => v === "" || /^https?:\/\/\S+$/i.test(v), "Must start with http:// or https://")
 
+/** Images uploaded to Land are served from here (see app/api/uploads). */
+export const UPLOAD_URL_PREFIX = "/api/uploads/"
+const UPLOAD_URL_RE = /^\/api\/uploads\/([a-f0-9]{24})$/
+
+/** "/api/uploads/<id>" -> "<id>", anything else -> null */
+export function uploadIdFromUrl(value: string) {
+  return UPLOAD_URL_RE.exec(value)?.[1] ?? null
+}
+
+/** An image: an http(s) URL, or an image uploaded to Land. */
+const imageUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(
+    (v) => v === "" || /^https?:\/\/\S+$/i.test(v) || UPLOAD_URL_RE.test(v),
+    "Must be an uploaded image or a link starting with http:// or https://",
+  )
+
 export const linkSchema = z.object({
   label: text(40),
   url,
@@ -31,7 +50,7 @@ export const projectSchema = z.object({
   name: text(80),
   description: text(600),
   url,
-  image: url,
+  image: imageUrl,
   tags: z.array(text(30)).max(12),
 })
 
@@ -47,7 +66,7 @@ export const portfolioSchema = z.object({
     name: text(80),
     headline: text(120),
     bio: text(2000),
-    avatar: url,
+    avatar: imageUrl,
     location: text(80),
     email: z.union([z.literal(""), z.email().max(120)]),
   }),

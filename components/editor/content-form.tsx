@@ -18,6 +18,7 @@ import {
   type PortfolioData,
 } from "@/lib/schema"
 import { ListEditor, TagsField, TextAreaField, TextField } from "./fields"
+import { ImageField } from "./image-field"
 
 function Section({
   icon: Icon,
@@ -77,6 +78,13 @@ export function ContentForm({
           placeholder="Frontend developer who loves design"
           maxLength={120}
         />
+        <ImageField
+          label="Photo"
+          shape="avatar"
+          value={data.profile.avatar}
+          onChange={(v) => setProfile("avatar", v)}
+          description="A square photo works best. It's resized automatically."
+        />
         <TextAreaField
           label="About you"
           value={data.profile.bio}
@@ -85,24 +93,14 @@ export function ContentForm({
           maxLength={2000}
           rows={5}
         />
-        <div className="grid gap-4 sm:grid-cols-2">
-          <TextField
-            label="Contact email"
-            type="email"
-            value={data.profile.email}
-            onChange={(v) => setProfile("email", v)}
-            placeholder="you@example.com"
-            description="Shown publicly on your site."
-          />
-          <TextField
-            label="Photo URL"
-            type="url"
-            value={data.profile.avatar}
-            onChange={(v) => setProfile("avatar", v)}
-            placeholder="https://…"
-            description="Link to an image of you."
-          />
-        </div>
+        <TextField
+          label="Contact email"
+          type="email"
+          value={data.profile.email}
+          onChange={(v) => setProfile("email", v)}
+          placeholder="you@example.com"
+          description="Shown publicly on your site."
+        />
       </Section>
 
       <Section icon={LinkIcon} title="Links" description="GitHub, LinkedIn, your blog…">
@@ -171,10 +169,8 @@ export function ContentForm({
                 maxLength={600}
                 rows={3}
               />
-              <div className="grid gap-4 sm:grid-cols-2">
-                <TextField label="Link" type="url" value={project.url} onChange={(v) => update({ url: v })} placeholder="https://…" />
-                <TextField label="Image URL" type="url" value={project.image} onChange={(v) => update({ image: v })} placeholder="https://…" />
-              </div>
+              <TextField label="Link" type="url" value={project.url} onChange={(v) => update({ url: v })} placeholder="https://…" />
+              <ImageField label="Image" value={project.image} onChange={(v) => update({ image: v })} />
               <TagsField label="Tags" value={project.tags} onChange={(v) => update({ tags: v })} placeholder="React, Design" />
             </>
           )}
