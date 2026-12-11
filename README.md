@@ -19,6 +19,7 @@ There's no magic under the hood: **your data is stored once, and a theme renders
 - A dashboard with all your sites
 - A side-by-side editor with a live desktop and mobile preview
 - Themes you can switch anytime without losing content
+- Import from a resume (PDF or Word): a rule-based parser fills in the form, you review before anything changes
 - Photo and project image uploads, resized in the browser and stored in MongoDB (no extra service)
 - Published sites at `/site/<slug>`, cached and refreshed instantly when you save
 
@@ -83,6 +84,7 @@ lib/
   sites.ts                 Reading sites from the database
   actions/sites.ts         Create, save, publish, delete (server actions)
   uploads.ts               Image storage (MongoDB GridFS). Swap this file to use S3, R2...
+  resume/                  Resume import: text extraction (extract.ts) and the parser (parse.ts)
   auth.ts, session.ts      Better Auth setup and helpers
 themes/
   registry.ts              The list of all themes

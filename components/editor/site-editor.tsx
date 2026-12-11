@@ -47,6 +47,7 @@ import { ContentForm } from "./content-form"
 import { ThemePicker } from "./theme-picker"
 import { PreviewFrame, type Device } from "./preview-frame"
 import { ChangeAddressDialog } from "./change-address-dialog"
+import { ResumeImport } from "./resume-import"
 
 type Draft = { name: string; theme: string; data: PortfolioData }
 
@@ -249,6 +250,14 @@ export function SiteEditor({ site, baseUrl, host }: { site: SiteDetail; baseUrl:
               <TabsTrigger value="design">Design</TabsTrigger>
             </TabsList>
             <TabsContent value="content" className="pt-2">
+              <ResumeImport
+                onImport={(data) => {
+                  // Keep the user's photo: a resume file doesn't carry one.
+                  setDraft({ ...draft, data: { ...data, profile: { ...data.profile, avatar: draft.data.profile.avatar } } })
+                  setFormKey((k) => k + 1)
+                  toast.success("Resume imported", { description: "Review the details, then click Save." })
+                }}
+              />
               <ContentForm key={formKey} data={draft.data} onChange={(data) => setDraft({ ...draft, data })} />
               <p className="mt-6 text-center text-xs text-muted-foreground">
                 Want example content?{" "}

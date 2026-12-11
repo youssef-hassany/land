@@ -72,6 +72,10 @@ Before opening a pull request, check that your theme:
 
 In your pull request, include a screenshot of the desktop and mobile layouts.
 
+## Improving the resume parser
+
+Resume import is rule-based (no AI): [`lib/resume/parse.ts`](lib/resume/parse.ts) is a pure function that turns lines of text into `PortfolioData` by finding section headings, date ranges, emails and links. If a resume imports badly, the fix is usually a new heading name in `SECTION_HEADINGS`, a date format, or a job title word. Keep it pure (no network, no file access) and describe the resume layout you fixed in your pull request. Never commit real people's resumes.
+
 ## Changing the data model
 
 Adding a field to `PortfolioData` affects every theme and every saved site, so please open an issue first. If it's agreed:
