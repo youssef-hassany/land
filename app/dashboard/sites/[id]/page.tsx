@@ -4,7 +4,7 @@ import { notFound } from "next/navigation"
 import { Loader2Icon } from "lucide-react"
 import { requireUser } from "@/lib/session"
 import { getSiteForOwner } from "@/lib/sites"
-import { APP_URL } from "@/lib/app-url"
+import { APP_HOST, APP_URL } from "@/lib/app-url"
 import { SiteEditor } from "@/components/editor/site-editor"
 
 export const metadata: Metadata = { title: "Editor" }
@@ -14,7 +14,7 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
   const user = await requireUser()
   const site = await getSiteForOwner(id, user.id)
   if (!site) notFound()
-  return <SiteEditor site={site} siteUrl={`${APP_URL}/site/${site.slug}`} />
+  return <SiteEditor site={site} baseUrl={APP_URL} host={APP_HOST} />
 }
 
 export default function EditorPage(props: PageProps<"/dashboard/sites/[id]">) {

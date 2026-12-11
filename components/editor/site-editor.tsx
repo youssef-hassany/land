@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState, useTransition } from "react"
 import { toast } from "sonner"
 import {
   ArrowLeftIcon,
+  AtSignIcon,
   CheckIcon,
   CopyIcon,
   ExternalLinkIcon,
@@ -45,10 +46,14 @@ import { cn } from "@/lib/utils"
 import { ContentForm } from "./content-form"
 import { ThemePicker } from "./theme-picker"
 import { PreviewFrame, type Device } from "./preview-frame"
+import { ChangeAddressDialog } from "./change-address-dialog"
 
 type Draft = { name: string; theme: string; data: PortfolioData }
 
-export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: string }) {
+export function SiteEditor({ site, baseUrl, host }: { site: SiteDetail; baseUrl: string; host: string }) {
+  const [slug, setSlug] = useState(site.slug)
+  const [addressOpen, setAddressOpen] = useState(false)
+  const siteUrl = `${baseUrl}/site/${slug}`
   const [draft, setDraft] = useState<Draft>({ name: site.name, theme: site.theme, data: site.data })
   const [saved, setSaved] = useState(() => JSON.stringify(draft))
   const [published, setPublished] = useState(site.published)
@@ -134,6 +139,14 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
           <Badge variant={published ? "default" : "secondary"} className="shrink-0">
             {published ? "Live" : "Draft"}
           </Badge>
+          <button
+            type="button"
+            onClick={() => setAddressOpen(true)}
+            title="Change address"
+            className="hidden max-w-56 shrink truncate rounded-sm px-1 text-xs text-muted-foreground hover:bg-secondary hover:text-foreground sm:inline"
+          >
+            /site/{slug}
+          </button>
           <span
             className={cn(
               "hidden truncate text-xs md:inline",
@@ -189,6 +202,9 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
                 onClick={() => navigator.clipboard.writeText(siteUrl).then(() => toast.success("Link copied"))}
               >
                 <CopyIcon /> Copy link
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAddressOpen(true)}>
+                <AtSignIcon /> Change address
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
@@ -262,6 +278,16 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
           </PreviewFrame>
         </div>
       </div>
+
+      <ChangeAddressDialog
+        open={addressOpen}
+        onOpenChange={setAddressOpen}
+        siteId={site.id}
+        slug={slug}
+        published={published}
+        host={host}
+        onChanged={setSlug}
+      />
 
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialogContent>

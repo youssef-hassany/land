@@ -4,6 +4,8 @@ import { useActionState, useState } from "react"
 import { Loader2Icon } from "lucide-react"
 import { createSite, type CreateSiteState } from "@/lib/actions/sites"
 import { slugify } from "@/lib/schema"
+import { useSlugAvailability } from "@/hooks/use-slug-availability"
+import { SlugInput } from "@/components/slug-input"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -13,6 +15,9 @@ export function NewSiteForm({ origin }: { origin: string }) {
   const [name, setName] = useState(state.values?.name ?? "")
   const [slug, setSlug] = useState(state.values?.slug ?? "")
   const [slugTouched, setSlugTouched] = useState(false)
+  const availability = useSlugAvailability(slug)
+  const slugBad = availability.state === "taken" || availability.state === "invalid"
+  const serverSlugError = state.values?.slug === slug ? state.fields?.slug : undefined
 
   return (
     <form action={action}>
@@ -37,33 +42,27 @@ export function NewSiteForm({ origin }: { origin: string }) {
           {state.fields?.name && <FieldError>{state.fields.name}</FieldError>}
         </Field>
 
-        <Field data-invalid={!!state.fields?.slug || undefined}>
+        <Field data-invalid={slugBad || undefined}>
           <FieldLabel htmlFor="slug">Address</FieldLabel>
-          <div className="flex h-10 items-center overflow-hidden rounded-md border-2 border-brand-forest/15 bg-card text-sm focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
-            <span className="shrink-0 pl-3 text-muted-foreground">{origin}/site/</span>
-            <input
-              id="slug"
-              name="slug"
-              required
-              minLength={3}
-              maxLength={40}
-              placeholder="your-name"
-              className="h-full min-w-0 flex-1 bg-transparent pr-3 outline-none"
-              value={slug}
-              aria-invalid={!!state.fields?.slug || undefined}
-              onChange={(e) => {
-                setSlugTouched(true)
-                setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))
-              }}
-            />
-          </div>
-          <FieldDescription>Lowercase letters, numbers and dashes. This can&apos;t be changed later.</FieldDescription>
-          {state.fields?.slug && <FieldError>{state.fields.slug}</FieldError>}
+          <SlugInput
+            id="slug"
+            name="slug"
+            origin={origin}
+            value={slug}
+            onChange={(v) => {
+              setSlugTouched(true)
+              setSlug(v)
+            }}
+            availability={availability}
+          />
+          {/* Server-side errors (e.g. someone took the address in the meantime). */}
+          {serverSlugError && <FieldError>{serverSlugError}</FieldError>}
+          <FieldDescription>You can change it later from the editor.</FieldDescription>
         </Field>
 
         {state.error && <FieldError>{state.error}</FieldError>}
 
-        <Button type="submit" className="h-10" disabled={pending}>
+        <Button type="submit" className="h-10" disabled={pending || slugBad || availability.state === "checking"}>
           {pending && <Loader2Icon className="animate-spin" />}
           Create and start editing
         </Button>
