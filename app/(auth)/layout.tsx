@@ -6,9 +6,9 @@ const asideBlocks: Block[] = [
   { col: 4, row: 1, className: "bg-emerald-400/60" },
   { col: 4, row: 2, className: "bg-emerald-300/25" },
   { col: 5, row: 0, className: "bg-emerald-300/15" },
-  { col: -6, row: 10, className: "bg-emerald-400/50" },
-  { col: -5, row: 11, className: "bg-emerald-300/20" },
-  { col: -6, row: 11, className: "bg-primary" },
+  { col: -6, row: 15, className: "bg-emerald-400/50" },
+  { col: -5, row: 16, className: "bg-emerald-300/20" },
+  { col: -6, row: 16, className: "bg-primary" },
 ]
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {

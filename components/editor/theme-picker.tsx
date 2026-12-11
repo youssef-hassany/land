@@ -23,12 +23,14 @@ export function ThemePicker({
           <div
             key={meta.id}
             className={cn(
-              "group relative overflow-hidden rounded-2xl border bg-card shadow-xs transition has-focus-visible:ring-3 has-focus-visible:ring-ring/40",
-              active ? "border-primary ring-2 ring-primary" : "hover:border-primary/40",
+              "group relative overflow-hidden rounded-lg border-2 bg-card transition has-focus-visible:ring-3 has-focus-visible:ring-ring/40",
+              active
+                ? "border-primary shadow-[5px_5px_0_0_var(--primary)]"
+                : "border-brand-forest shadow-block-sm hover:-translate-px hover:shadow-block",
             )}
           >
             <ThemeThumbnail themeId={meta.id} data={data} />
-            <div className="flex items-start justify-between gap-3 border-t p-3">
+            <div className={cn("flex items-start justify-between gap-3 border-t-2 p-3", active ? "border-primary" : "border-brand-forest")}>
               <div>
                 {/* Stretched button: the thumbnail contains links, which can't sit inside a button. */}
                 <button
@@ -42,13 +44,13 @@ export function ThemePicker({
                 <p className="text-xs text-muted-foreground">{meta.description}</p>
               </div>
               {active ? (
-                <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                <span className="grid size-5 shrink-0 place-items-center rounded-sm bg-primary text-primary-foreground">
                   <CheckIcon className="size-3" />
                 </span>
               ) : (
-                <span className="flex shrink-0 -space-x-1">
+                <span className="flex shrink-0">
                   {meta.swatch.map((c) => (
-                    <span key={c} className="size-4 rounded-full border border-black/10" style={{ background: c }} />
+                    <span key={c} className="size-4 border border-brand-forest/20" style={{ background: c }} />
                   ))}
                 </span>
               )}

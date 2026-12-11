@@ -36,7 +36,7 @@ async function ThemePreview({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
-        <div className="flex items-center gap-2 rounded-full border bg-background/95 p-1.5 pl-2 shadow-lg backdrop-blur">
+        <div className="flex items-center gap-2 rounded-lg border-2 border-brand-forest bg-background p-1.5 pl-2 shadow-block">
           <Button variant="ghost" size="sm" render={<Link href="/themes" />} nativeButton={false}>
             <ArrowLeftIcon data-icon="inline-start" /> Themes
           </Button>

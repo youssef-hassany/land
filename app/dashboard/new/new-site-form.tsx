@@ -39,7 +39,7 @@ export function NewSiteForm({ origin }: { origin: string }) {
 
         <Field data-invalid={!!state.fields?.slug || undefined}>
           <FieldLabel htmlFor="slug">Address</FieldLabel>
-          <div className="flex h-10 items-center overflow-hidden rounded-2xl bg-input/50 text-sm focus-within:ring-3 focus-within:ring-ring/30">
+          <div className="flex h-10 items-center overflow-hidden rounded-md border-2 border-brand-forest/15 bg-card text-sm focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15">
             <span className="shrink-0 pl-3 text-muted-foreground">{origin}/site/</span>
             <input
               id="slug"

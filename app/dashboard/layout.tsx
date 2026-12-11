@@ -10,11 +10,11 @@ async function CurrentUserMenu() {
 
 export default function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   return (
-    <div className="flex min-h-screen flex-col bg-muted/40">
-      <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <div className="flex min-h-screen flex-col bg-background">
+      <header className="sticky top-0 z-40 border-b-2 border-brand-forest bg-background">
         <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
           <Logo href="/dashboard" className="[&_img]:h-8" />
-          <Suspense fallback={<div className="size-8 rounded-full bg-muted" />}>
+          <Suspense fallback={<div className="h-9 w-28 rounded-md border-2 border-brand-forest/15 bg-muted" />}>
             <CurrentUserMenu />
           </Suspense>
         </div>

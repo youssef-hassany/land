@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRightIcon, LayoutTemplateIcon, PencilLineIcon, RocketIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SiteFooter, SiteHeader, GITHUB_URL } from "@/components/site-header"
-import { ThemeThumbnail } from "@/components/theme-thumbnail"
+import { ThemeCard } from "@/components/theme-card"
 import { Blocks, type Block } from "@/components/blocks"
 import { themes } from "@/themes/registry"
 
@@ -73,7 +73,7 @@ export default function Home() {
                 size="lg"
                 render={<Link href="/sign-up" />}
                 nativeButton={false}
-                className="h-12 rounded-md border-2 border-brand-forest px-6 text-base shadow-block transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-primary"
+                className="h-12 px-6 text-base"
               >
                 Create your site <ArrowRightIcon data-icon="inline-end" />
               </Button>
@@ -82,7 +82,7 @@ export default function Home() {
                 variant="outline"
                 render={<Link href="/themes" />}
                 nativeButton={false}
-                className="h-12 rounded-md border-2 border-brand-forest bg-background px-6 text-base shadow-block transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                className="h-12 px-6 text-base"
               >
                 Browse themes
               </Button>
@@ -92,26 +92,7 @@ export default function Home() {
 
         <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-24 md:grid-cols-3">
           {themes.map(({ meta }) => (
-            <div
-              key={meta.id}
-              className="group relative overflow-hidden rounded-lg border-2 border-brand-forest bg-card shadow-block transition-transform hover:-translate-x-1 hover:-translate-y-1 hover:shadow-block-lg"
-            >
-              <ThemeThumbnail themeId={meta.id} />
-              <div className="flex items-center justify-between gap-3 border-t-2 border-brand-forest px-4 py-3">
-                <div>
-                  {/* Stretched link: the thumbnail contains links, and links can't be nested. */}
-                  <Link href={`/themes/${meta.id}`} className="font-medium after:absolute after:inset-0">
-                    {meta.name}
-                  </Link>
-                  <p className="text-sm text-muted-foreground">{meta.description}</p>
-                </div>
-                <span className="flex shrink-0">
-                  {meta.swatch.map((c) => (
-                    <span key={c} className="size-4 border border-brand-forest/20" style={{ background: c }} />
-                  ))}
-                </span>
-              </div>
-            </div>
+            <ThemeCard key={meta.id} meta={meta} />
           ))}
         </section>
 

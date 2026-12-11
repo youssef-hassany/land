@@ -7,7 +7,7 @@ export const GITHUB_URL = "https://github.com/youssef-hassany/land"
 /** Header for public Land pages (landing, themes gallery). */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b-2 border-brand-forest bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <Logo />
         <nav className="flex items-center gap-1 sm:gap-2">
@@ -36,7 +36,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60">
+    <footer className="border-t-2 border-brand-forest bg-secondary">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
         <p>Land is free and open source.</p>
         <div className="flex gap-6">

@@ -31,9 +31,9 @@ function Section({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-3xl border bg-card p-5 shadow-xs">
+    <section className="rounded-lg border-2 border-brand-forest bg-card p-5 shadow-block-sm">
       <div className="mb-5 flex items-start gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-secondary text-secondary-foreground">
+        <span className="grid size-9 shrink-0 place-items-center rounded-md border-2 border-brand-forest bg-primary text-primary-foreground">
           <Icon className="size-4" />
         </span>
         <div>

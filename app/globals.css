@@ -76,7 +76,7 @@
   --chart-3: oklch(0.6 0.13 161);
   --chart-4: oklch(0.5 0.12 160);
   --chart-5: oklch(0.36 0.08 162);
-  --radius: 0.75rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.975 0.012 165);
   --sidebar-foreground: oklch(0.24 0.035 165);
   --sidebar-primary: oklch(0.5 0.12 160);
@@ -146,9 +146,29 @@
 }
 
 /* Solid offset shadow for block-style cards and buttons. */
+@utility shadow-block-sm {
+  box-shadow: 3px 3px 0 0 var(--brand-forest);
+}
 @utility shadow-block {
   box-shadow: 5px 5px 0 0 var(--brand-forest);
 }
 @utility shadow-block-lg {
   box-shadow: 8px 8px 0 0 var(--brand-forest);
+}
+
+/* The standard Land surface: a bordered block with a solid offset shadow. */
+@utility block-card {
+  border: 2px solid var(--brand-forest);
+  border-radius: var(--radius-lg);
+  background-color: var(--card);
+  box-shadow: 5px 5px 0 0 var(--brand-forest);
+}
+
+/* Lift on hover, for clickable blocks. */
+@utility block-hover {
+  transition: translate 150ms, box-shadow 150ms;
+  &:hover {
+    translate: -3px -3px;
+    box-shadow: 8px 8px 0 0 var(--brand-forest);
+  }
 }

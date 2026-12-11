@@ -172,7 +172,7 @@ export function ListEditor<T>({
   return (
     <div className="space-y-3">
       {items.map((item, i) => (
-        <div key={keys[i] ?? `i${i}`} className="rounded-2xl border bg-background p-4">
+        <div key={keys[i] ?? `i${i}`} className="rounded-md border-2 border-brand-forest/15 bg-background p-4">
           <div className="mb-4 flex items-center justify-between gap-2">
             <p className="truncate text-sm font-medium">{itemTitle(item, i)}</p>
             <div className="flex shrink-0 gap-0.5">
@@ -200,7 +200,7 @@ export function ListEditor<T>({
       <Button
         type="button"
         variant="outline"
-        className={cn("w-full border-dashed", items.length >= max && "hidden")}
+        className={cn("w-full border-dashed shadow-none hover:shadow-block-sm", items.length >= max && "hidden")}
         onClick={add}
       >
         <PlusIcon data-icon="inline-start" /> {addLabel}

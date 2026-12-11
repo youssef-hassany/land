@@ -119,7 +119,7 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
   return (
     <div className="flex h-[calc(100dvh-3.5rem)] flex-col">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2 border-b bg-background px-3 py-2 sm:px-4">
+      <div className="flex flex-wrap items-center gap-2 border-b-2 border-brand-forest bg-background px-3 py-2 sm:px-4">
         <Button variant="ghost" size="icon-sm" render={<Link href="/dashboard" />} nativeButton={false} aria-label="Back to your sites">
           <ArrowLeftIcon />
         </Button>
@@ -129,7 +129,7 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
             onChange={(e) => setDraft({ ...draft, name: e.target.value })}
             maxLength={60}
             aria-label="Site name"
-            className="h-8 min-w-0 max-w-56 rounded-xl bg-transparent px-2 font-medium outline-none hover:bg-muted focus:bg-muted"
+            className="h-8 min-w-0 max-w-56 rounded-md border-2 border-transparent bg-transparent px-2 font-medium outline-none hover:border-brand-forest/15 focus:border-primary"
           />
           <Badge variant={published ? "default" : "secondary"} className="shrink-0">
             {published ? "Live" : "Draft"}
@@ -145,13 +145,13 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
         </div>
 
         <div className="flex items-center gap-1.5">
-          <div className="hidden items-center rounded-2xl bg-muted p-0.5 lg:flex">
+          <div className="hidden items-center gap-0.5 rounded-md border-2 border-brand-forest/15 p-0.5 lg:flex">
             <Button
               size="icon-sm"
               variant="ghost"
               aria-label="Desktop preview"
               aria-pressed={device === "desktop"}
-              className={cn(device === "desktop" && "bg-background shadow-xs")}
+              className={cn(device === "desktop" && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground")}
               onClick={() => setDevice("desktop")}
             >
               <MonitorIcon />
@@ -161,7 +161,7 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
               variant="ghost"
               aria-label="Mobile preview"
               aria-pressed={device === "mobile"}
-              className={cn(device === "mobile" && "bg-background shadow-xs")}
+              className={cn(device === "mobile" && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground")}
               onClick={() => setDevice("mobile")}
             >
               <SmartphoneIcon />
@@ -200,16 +200,16 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
       </div>
 
       {/* Mobile: switch between form and preview */}
-      <div className="flex border-b bg-background p-2 lg:hidden">
-        <div className="mx-auto flex w-full max-w-xs rounded-2xl bg-muted p-0.5">
+      <div className="flex border-b-2 border-brand-forest bg-background p-2 lg:hidden">
+        <div className="mx-auto flex w-full max-w-xs gap-0.5 rounded-md border-2 border-brand-forest/15 p-0.5">
           {(["edit", "preview"] as const).map((v) => (
             <button
               key={v}
               type="button"
               onClick={() => setMobileView(v)}
               className={cn(
-                "flex flex-1 items-center justify-center gap-1.5 rounded-xl py-1.5 text-sm font-medium text-muted-foreground",
-                mobileView === v && "bg-background text-foreground shadow-xs",
+                "flex flex-1 items-center justify-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-muted-foreground",
+                mobileView === v && "bg-primary text-primary-foreground",
               )}
             >
               {v === "edit" ? <PencilIcon className="size-4" /> : <EyeIcon className="size-4" />}
@@ -223,7 +223,7 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
         {/* Form */}
         <div
           className={cn(
-            "w-full overflow-y-auto bg-muted/40 lg:block lg:w-[28rem] lg:shrink-0 lg:border-r xl:w-[32rem]",
+            "w-full overflow-y-auto bg-background lg:block lg:w-[28rem] lg:shrink-0 lg:border-r-2 lg:border-brand-forest xl:w-[32rem]",
             mobileView === "edit" ? "block" : "hidden",
           )}
         >
@@ -255,7 +255,8 @@ export function SiteEditor({ site, siteUrl }: { site: SiteDetail; siteUrl: strin
         </div>
 
         {/* Live preview */}
-        <div className={cn("min-w-0 flex-1 bg-muted lg:block", mobileView === "preview" ? "block" : "hidden")}>
+        <div className={cn("relative min-w-0 flex-1 bg-secondary/60 lg:block", mobileView === "preview" ? "block" : "hidden")}>
+          <div aria-hidden className="absolute inset-0 bg-grid" />
           <PreviewFrame device={device}>
             <ThemeComponent data={draft.data} />
           </PreviewFrame>
