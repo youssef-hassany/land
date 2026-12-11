@@ -7,7 +7,7 @@ import { getSiteForOwner } from "@/lib/sites"
 import { APP_HOST, APP_URL } from "@/lib/app-url"
 import { SiteEditor } from "@/components/editor/site-editor"
 
-export const metadata: Metadata = { title: "Editor" }
+export const metadata: Metadata = { title: "Editor", robots: { index: false } }
 
 async function Editor({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

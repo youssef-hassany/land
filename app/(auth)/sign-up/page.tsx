@@ -3,9 +3,14 @@ import { Suspense } from "react"
 import { redirect } from "next/navigation"
 import { getCurrentUser } from "@/lib/session"
 import { isGoogleEnabled } from "@/lib/auth"
+import { pageMetadata } from "@/lib/seo"
 import { AuthForm } from "../auth-form"
 
-export const metadata: Metadata = { title: "Create account" }
+export const metadata: Metadata = pageMetadata({
+  title: "Create Your Free Portfolio Website · Land",
+  description: "Sign up for Land and publish your portfolio website in minutes. Free, no code, no credit card.",
+  path: "/sign-up",
+})
 
 async function RedirectIfSignedIn() {
   if (await getCurrentUser()) redirect("/dashboard")

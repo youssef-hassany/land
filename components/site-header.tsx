@@ -1,8 +1,9 @@
 import Link from "next/link"
 import { Logo } from "@/components/brand/logo"
 import { Button } from "@/components/ui/button"
+import { GITHUB_URL } from "@/lib/links"
 
-export const GITHUB_URL = "https://github.com/youssef-hassany/land"
+export { GITHUB_URL }
 
 /** Header for public Land pages (landing, themes gallery). */
 export function SiteHeader() {

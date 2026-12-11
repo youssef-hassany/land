@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
 import { SiteFooter, SiteHeader, GITHUB_URL } from "@/components/site-header"
 import { ThemeCard } from "@/components/theme-card"
+import { pageMetadata } from "@/lib/seo"
 import { themes } from "@/themes/registry"
 
-export const metadata: Metadata = { title: "Themes" }
+export const metadata: Metadata = pageMetadata({
+  title: "Free Portfolio Website Themes · Land",
+  description: `Browse ${themes.length} free portfolio themes: ${themes.map((t) => t.meta.name).join(", ")}. See each one full-page, then use it for your own portfolio website.`,
+  path: "/themes",
+})
 
 export default function ThemesPage() {
   return (
@@ -13,7 +18,7 @@ export default function ThemesPage() {
         <section className="relative border-b-2 border-brand-forest">
           <div aria-hidden className="absolute inset-0 bg-grid" />
           <div className="relative mx-auto max-w-6xl px-6 py-16">
-            <h1 className="font-heading text-5xl font-semibold tracking-tight">Themes</h1>
+            <h1 className="font-heading text-5xl font-semibold tracking-tight">Portfolio themes</h1>
             <p className="mt-3 max-w-xl text-muted-foreground">
               Every theme works with the same content, so you can switch anytime. Want to make one?{" "}
               <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">

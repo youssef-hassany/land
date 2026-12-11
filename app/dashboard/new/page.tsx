@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from "lucide-react"
 import { APP_HOST } from "@/lib/app-url"
 import { NewSiteForm } from "./new-site-form"
 
-export const metadata: Metadata = { title: "New site" }
+export const metadata: Metadata = { title: "New site", robots: { index: false } }
 
 export default function NewSitePage() {
   return (

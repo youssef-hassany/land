@@ -1,16 +1,21 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRightIcon, LayoutTemplateIcon, PencilLineIcon, RocketIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SiteFooter, SiteHeader, GITHUB_URL } from "@/components/site-header"
 import { ThemeCard } from "@/components/theme-card"
 import { Blocks, type Block } from "@/components/blocks"
+import { APP_HOST } from "@/lib/app-url"
+import { SITE, absoluteUrl, jsonLd, pageMetadata } from "@/lib/seo"
 import { themes } from "@/themes/registry"
+
+export const metadata: Metadata = pageMetadata({ title: SITE.title, description: SITE.description, path: "/" })
 
 const steps = [
   {
     icon: PencilLineIcon,
     title: "Fill in your details",
-    body: "Your bio, experience, projects and links. Nothing more.",
+    body: "Your bio, experience, projects and links. Or import your resume and let Land fill the form.",
   },
   {
     icon: LayoutTemplateIcon,
@@ -20,9 +25,79 @@ const steps = [
   {
     icon: RocketIcon,
     title: "Publish",
-    body: "Your site goes live at land/site/your-name. Share the link.",
+    body: `Your site goes live at ${APP_HOST}/site/your-name. Share the link.`,
   },
 ]
+
+const faqs = [
+  {
+    q: "What is Land?",
+    a: "Land is a free, open-source portfolio website builder. You fill in a form with your bio, experience, projects, education and skills, pick a theme, and Land publishes it as a website you can share.",
+  },
+  {
+    q: "Is Land free?",
+    a: "Yes. Creating and publishing a portfolio costs nothing, and the code is open source, so you can also run Land on your own server.",
+  },
+  {
+    q: "Can I turn my resume into a website?",
+    a: "Yes. Import a PDF, Word (.docx) or text resume and Land fills in the form for you. You review what it found before anything changes, and the file isn't stored.",
+  },
+  {
+    q: "Do I need to know how to code?",
+    a: "No. You type into a form and see your site update next to it. If you do code, you can build your own theme as a React component.",
+  },
+  {
+    q: "Who is Land for?",
+    a: "Anyone who needs a personal website: developers, designers, writers, students and job seekers who want one link that shows their work.",
+  },
+  {
+    q: "Can I change my theme later?",
+    a: "Yes. Every theme uses the same content, so you can switch whenever you like without retyping anything.",
+  },
+]
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
+      name: SITE.name,
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/land-symbol-color.png"),
+      sameAs: [SITE.github],
+    },
+    {
+      "@type": "WebSite",
+      "@id": absoluteUrl("/#website"),
+      name: SITE.name,
+      alternateName: "Land portfolio builder",
+      url: absoluteUrl("/"),
+      description: SITE.description,
+      publisher: { "@id": absoluteUrl("/#organization") },
+    },
+    {
+      "@type": "WebApplication",
+      name: SITE.name,
+      url: absoluteUrl("/"),
+      description: SITE.description,
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      featureList: ["Resume import (PDF, Word)", "Live preview", "Switchable portfolio themes", "Image uploads", "Custom address"],
+      publisher: { "@id": absoluteUrl("/#organization") },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+}
 
 // Squares that sit in the hero's grid cells, left and right of the headline.
 const heroBlocks: Block[] = [
@@ -52,6 +127,7 @@ const ctaBlocks: Block[] = [
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structuredData)} />
       <SiteHeader />
       <main className="flex-1">
         <section className="relative">
@@ -65,8 +141,8 @@ export default function Home() {
               <span className="text-primary">Land on the internet.</span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-pretty text-muted-foreground">
-              Turn your experience, projects and links into a personal website. Fill in a form, pick a theme, publish.
-              No code, no design skills needed.
+              Land is a free portfolio website builder. Fill in a form or import your resume, pick a theme, publish. No
+              code, no design skills needed.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
@@ -90,13 +166,19 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-8 px-6 pb-24 md:grid-cols-3">
-          {themes.map(({ meta }) => (
-            <ThemeCard key={meta.id} meta={meta} />
-          ))}
+        <section className="mx-auto max-w-6xl px-6 pb-24">
+          <h2 className="mb-8 font-heading text-3xl font-semibold tracking-tight">Portfolio themes</h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            {themes.map(({ meta }) => (
+              <ThemeCard key={meta.id} meta={meta} />
+            ))}
+          </div>
         </section>
 
         <section className="border-y-2 border-brand-forest bg-secondary">
+          <h2 className="mx-auto max-w-6xl px-6 pt-14 font-heading text-3xl font-semibold tracking-tight">
+            How to make a portfolio website
+          </h2>
           <div className="mx-auto grid max-w-6xl md:grid-cols-3">
             {steps.map((s, i) => (
               <div
@@ -109,11 +191,23 @@ export default function Home() {
                   </span>
                   <span className="font-mono text-sm text-muted-foreground">0{i + 1}</span>
                 </div>
-                <h2 className="font-heading text-xl font-semibold">{s.title}</h2>
+                <h3 className="font-heading text-xl font-semibold">{s.title}</h3>
                 <p className="text-muted-foreground">{s.body}</p>
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-6 pt-24">
+          <h2 className="font-heading text-3xl font-semibold tracking-tight">Questions and answers</h2>
+          <dl className="mt-8 grid gap-6 md:grid-cols-2">
+            {faqs.map((f) => (
+              <div key={f.q} className="block-card p-6">
+                <dt className="font-heading text-lg font-semibold">{f.q}</dt>
+                <dd className="mt-2 text-muted-foreground">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section className="mx-auto max-w-6xl px-6 py-24">

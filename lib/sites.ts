@@ -18,6 +18,9 @@ export type SiteDetail = SiteSummary & { data: PortfolioData }
 
 export const siteTag = (slug: string) => `site:${slug}`
 
+/** Tag for the list of published sites (the sitemap). */
+export const PUBLISHED_LIST_TAG = "published-sites"
+
 type LeanSite = {
   _id: { toString(): string }
   name: string
@@ -68,4 +71,19 @@ export async function getPublishedSite(slug: string) {
   const site = await Site.findOne({ slug, published: true }).lean<LeanSite>()
   if (!site) return null
   return { name: site.name, theme: site.theme, data: normalizePortfolio(site.data) }
+}
+
+/** Addresses of every published site with a name filled in, newest first, for the sitemap. */
+export async function listPublishedSlugs(): Promise<{ slug: string; updatedAt: string }[]> {
+  "use cache"
+  cacheTag(PUBLISHED_LIST_TAG)
+  cacheLife("hours")
+
+  await connectDb()
+  const sites = await Site.find({ published: true, "data.profile.name": { $nin: ["", null] } })
+    .select("slug updatedAt")
+    .sort({ updatedAt: -1 })
+    .limit(45_000) // A sitemap can hold 50,000 URLs.
+    .lean<{ slug: string; updatedAt?: Date }[]>()
+  return sites.map((s) => ({ slug: s.slug, updatedAt: (s.updatedAt ?? new Date(0)).toISOString() }))
 }

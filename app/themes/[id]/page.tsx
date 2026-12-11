@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { ArrowLeftIcon } from "lucide-react"
+import { pageMetadata } from "@/lib/seo"
 import { themes } from "@/themes/registry"
 import { sampleData } from "@/themes/sample-data"
 import { Button } from "@/components/ui/button"
@@ -15,7 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata(props: PageProps<"/themes/[id]">): Promise<Metadata> {
   const { id } = await props.params
   const theme = themes.find((t) => t.meta.id === id)
-  return { title: theme ? `${theme.meta.name} theme` : "Theme not found" }
+  if (!theme) return { title: "Theme not found", robots: { index: false } }
+  return pageMetadata({
+    title: `${theme.meta.name}: Free Portfolio Theme · Land`,
+    description: `${theme.meta.description} Preview the ${theme.meta.name} portfolio theme and use it for your own website, free.`,
+    path: `/themes/${id}`,
+    ownImage: true,
+  })
 }
 
 // Read params inside <Suspense> so the route has a static shell (Cache Components).

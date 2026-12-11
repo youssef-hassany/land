@@ -8,7 +8,7 @@ import { z } from "zod"
 import { connectDb } from "@/lib/db"
 import { Site } from "@/lib/models/site"
 import { requireUser } from "@/lib/session"
-import { siteTag } from "@/lib/sites"
+import { PUBLISHED_LIST_TAG, siteTag } from "@/lib/sites"
 import { cleanupUploads } from "@/lib/uploads"
 import { checkSlug } from "@/lib/slugs"
 import { portfolioSchema, siteNameSchema, emptyPortfolio, type PortfolioData } from "@/lib/schema"
@@ -93,6 +93,7 @@ export async function saveSite(
   if (!site) return { ok: false, error: "Site not found" }
 
   updateTag(siteTag(site.slug))
+  updateTag(PUBLISHED_LIST_TAG)
   // Delete images this user uploaded but no longer uses, after responding.
   after(() => cleanupUploads(user.id))
   return { ok: true, updatedAt: site.updatedAt.toISOString() }
@@ -124,6 +125,7 @@ export async function changeSiteSlug(id: string, newSlug: string): Promise<Chang
   // Old address now 404s; new one renders fresh.
   updateTag(siteTag(before.slug))
   updateTag(siteTag(check.slug))
+  updateTag(PUBLISHED_LIST_TAG)
   return { ok: true, slug: check.slug }
 }
 
@@ -136,6 +138,7 @@ export async function setSitePublished(id: string, published: boolean): Promise<
   if (!site) return { ok: false, error: "Site not found" }
 
   updateTag(siteTag(site.slug))
+  updateTag(PUBLISHED_LIST_TAG)
   return { ok: true, updatedAt: site.updatedAt.toISOString() }
 }
 
@@ -147,6 +150,7 @@ export async function deleteSite(id: string) {
   const site = await Site.findOneAndDelete({ _id: id, ownerId: user.id })
   if (site) {
     updateTag(siteTag(site.slug))
+    updateTag(PUBLISHED_LIST_TAG)
     after(() => cleanupUploads(user.id))
   }
   redirect("/dashboard")

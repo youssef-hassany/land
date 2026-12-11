@@ -22,6 +22,7 @@ There's no magic under the hood: **your data is stored once, and a theme renders
 - Import from a resume (PDF or Word): a rule-based parser fills in the form, you review before anything changes
 - Photo and project image uploads, resized in the browser and stored in MongoDB (no extra service)
 - Published sites at `/site/<slug>`, cached and refreshed instantly when you save
+- Every published site gets its own share image, search metadata and sitemap entry
 
 ## Tech stack
 
@@ -56,6 +57,7 @@ Open http://localhost:3000.
 | `BETTER_AUTH_SECRET` | A random secret: `openssl rand -base64 32` |
 | `BETTER_AUTH_URL` | The app's URL, e.g. `http://localhost:3000` |
 | `GOOGLE_AUTH_CLIENT_ID`, `GOOGLE_AUTH_CLIENT_SECRET` | Optional. Without them, the Google button is hidden. |
+| `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Optional. Codes from Google Search Console and Bing Webmaster Tools. |
 
 For Google sign-in, create an OAuth client in the [Google Cloud console](https://console.cloud.google.com/apis/credentials) and add this **authorized redirect URI**:
 
@@ -66,6 +68,15 @@ http://localhost:3000/api/auth/callback/google
 (In production, use your domain instead of `localhost:3000`.)
 
 **Building a theme?** You don't need to sign in. Open http://localhost:3000/themes to see every theme with sample data. A database is only needed for sign-in, the dashboard and published sites.
+
+## Deploying
+
+Set the same variables on your host, with two differences:
+
+- `BETTER_AUTH_URL` must be your public URL (e.g. `https://example.com`) **when you build**, not only when the app runs. Canonical links, the sitemap and share images are built from it.
+- Use a new `BETTER_AUTH_SECRET`, and add `https://your-domain/api/auth/callback/google` as a redirect URI in the Google console.
+
+After the first deploy, submit `https://your-domain/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters).
 
 ## Project structure
 
@@ -85,6 +96,7 @@ lib/
   actions/sites.ts         Create, save, publish, delete (server actions)
   uploads.ts               Image storage (MongoDB GridFS). Swap this file to use S3, R2...
   resume/                  Resume import: text extraction (extract.ts) and the parser (parse.ts)
+  seo.ts, og.tsx           Search metadata and share images
   auth.ts, session.ts      Better Auth setup and helpers
 themes/
   registry.ts              The list of all themes
@@ -136,3 +148,7 @@ export const themes: Theme[] = [
 Your theme now shows up in the editor's theme picker and at `/themes/my-theme`.
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the full guide and the theme checklist.
+
+## License
+
+[MIT](LICENSE). The fonts in `assets/fonts` are under the SIL Open Font License (see the `OFL-*.txt` files there).

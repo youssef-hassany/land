@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { LogoMark } from "@/components/brand/logo"
 import { ThemeThumbnail } from "@/components/theme-thumbnail"
 
-export const metadata: Metadata = { title: "Your sites" }
+export const metadata: Metadata = { title: "Your sites", robots: { index: false } }
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" })
 

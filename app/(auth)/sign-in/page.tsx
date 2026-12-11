@@ -5,7 +5,7 @@ import { getCurrentUser } from "@/lib/session"
 import { isGoogleEnabled } from "@/lib/auth"
 import { AuthForm } from "../auth-form"
 
-export const metadata: Metadata = { title: "Sign in" }
+export const metadata: Metadata = { title: "Sign in", robots: { index: false } }
 
 async function RedirectIfSignedIn() {
   if (await getCurrentUser()) redirect("/dashboard")
