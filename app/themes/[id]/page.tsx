@@ -1,0 +1,52 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Suspense } from "react"
+import { notFound } from "next/navigation"
+import { ArrowLeftIcon } from "lucide-react"
+import { themes } from "@/themes/registry"
+import { sampleData } from "@/themes/sample-data"
+import { Button } from "@/components/ui/button"
+
+// Every theme is known at build time, so these pages are fully static.
+export function generateStaticParams() {
+  return themes.map((t) => ({ id: t.meta.id }))
+}
+
+export async function generateMetadata(props: PageProps<"/themes/[id]">): Promise<Metadata> {
+  const { id } = await props.params
+  const theme = themes.find((t) => t.meta.id === id)
+  return { title: theme ? `${theme.meta.name} theme` : "Theme not found" }
+}
+
+// Read params inside <Suspense> so the route has a static shell (Cache Components).
+export default function ThemePreviewPage(props: PageProps<"/themes/[id]">) {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <ThemePreview params={props.params} />
+    </Suspense>
+  )
+}
+
+async function ThemePreview({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const theme = themes.find((t) => t.meta.id === id)
+  if (!theme) notFound()
+  const { Component, meta } = theme
+
+  return (
+    <>
+      <div className="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">
+        <div className="flex items-center gap-2 rounded-full border bg-background/95 p-1.5 pl-2 shadow-lg backdrop-blur">
+          <Button variant="ghost" size="sm" render={<Link href="/themes" />} nativeButton={false}>
+            <ArrowLeftIcon data-icon="inline-start" /> Themes
+          </Button>
+          <span className="px-1 text-sm font-medium">{meta.name}</span>
+          <Button size="sm" render={<Link href="/sign-up" />} nativeButton={false}>
+            Use this theme
+          </Button>
+        </div>
+      </div>
+      <Component data={sampleData} />
+    </>
+  )
+}
