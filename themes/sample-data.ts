@@ -7,12 +7,12 @@ import type { PortfolioData } from "@/lib/schema"
  */
 export const sampleData: PortfolioData = {
   profile: {
-    name: "Maya Okafor",
+    name: "Peter Parker",
     headline: "Product designer & front-end developer",
     bio: "I design and build calm, useful software. For the last six years I've worked with early-stage teams to turn rough ideas into products people enjoy using. I care about clear writing, accessible interfaces and shipping small things often.",
     avatar: "",
-    location: "Lisbon, Portugal",
-    email: "maya@example.com",
+    location: "Queens, New York",
+    email: "peter@example.com",
   },
   links: [
     { label: "GitHub", url: "https://github.com/example" },
@@ -32,7 +32,7 @@ export const sampleData: PortfolioData = {
     {
       role: "Design Engineer",
       company: "Harbor Labs",
-      location: "Lisbon",
+      location: "New York",
       start: "2019",
       end: "2022",
       description:
@@ -63,7 +63,7 @@ export const sampleData: PortfolioData = {
     },
   ],
   education: [
-    { school: "University of Lisbon", degree: "BA, Communication Design", start: "2014", end: "2018" },
+    { school: "Empire State University", degree: "BA, Communication Design", start: "2014", end: "2018" },
   ],
   skills: ["Product design", "Figma", "React", "TypeScript", "Design systems", "User research"],
 }
