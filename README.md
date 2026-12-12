@@ -20,7 +20,7 @@ There's no magic under the hood: **your data is stored once, and a theme renders
 - A side-by-side editor with a live desktop and mobile preview
 - Themes you can switch anytime without losing content: portfolios for people, and a landing page for brands
 - Import from a resume (PDF or Word): a rule-based parser fills in the form, you review before anything changes
-- Photo and project image uploads, resized in the browser and stored in MongoDB (no extra service)
+- Photo and project image uploads, resized in the browser and stored in Cloudflare R2 (or in MongoDB if you don't set up R2)
 - Published sites at `/site/<slug>`, cached and refreshed instantly when you save
 - Every published site gets its own share image, search metadata and sitemap entry
 
@@ -57,6 +57,7 @@ Open http://localhost:3000.
 | `BETTER_AUTH_SECRET` | A random secret: `openssl rand -base64 32` |
 | `BETTER_AUTH_URL` | The app's URL, e.g. `http://localhost:3000` |
 | `GOOGLE_AUTH_CLIENT_ID`, `GOOGLE_AUTH_CLIENT_SECRET` | Optional. Without them, the Google button is hidden. |
+| `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL` | Optional. A Cloudflare R2 bucket for images. Without them, images are stored in MongoDB. |
 | `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION` | Optional. Codes from Google Search Console and Bing Webmaster Tools. |
 
 For Google sign-in, create an OAuth client in the [Google Cloud console](https://console.cloud.google.com/apis/credentials) and add this **authorized redirect URI**:
@@ -94,7 +95,7 @@ lib/
   schema.ts                The portfolio data shape (Zod). The contract for themes.
   sites.ts                 Reading sites from the database
   actions/sites.ts         Create, save, publish, delete (server actions)
-  uploads.ts               Image storage (MongoDB GridFS). Swap this file to use S3, R2...
+  uploads.ts, r2.ts        Image storage: Cloudflare R2, or MongoDB GridFS without it
   resume/                  Resume import: text extraction (extract.ts) and the parser (parse.ts)
   seo.ts, og.tsx           Search metadata and share images
   auth.ts, session.ts      Better Auth setup and helpers
