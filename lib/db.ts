@@ -20,8 +20,22 @@ const globalForDb = globalThis as unknown as {
 export const mongoClient = globalForDb.mongoClient ?? new MongoClient(uri)
 globalForDb.mongoClient = mongoClient
 
+/**
+ * Call before using `mongoClient`. If the driver's first connection fails, it
+ * keeps the closed connection and every later query fails with
+ * MongoTopologyClosedError; connect() is what makes it try again. It returns
+ * right away when already connected.
+ */
+export async function connectClient() {
+  await mongoClient.connect()
+}
+
 /** Mongoose connection, used by the app's own models (sites). */
 export function connectDb() {
-  globalForDb.mongoosePromise ??= mongoose.connect(uri!, { dbName: DB_NAME })
+  globalForDb.mongoosePromise ??= mongoose.connect(uri!, { dbName: DB_NAME }).catch((err) => {
+    // Forget the failed attempt so the next request tries again.
+    globalForDb.mongoosePromise = undefined
+    throw err
+  })
   return globalForDb.mongoosePromise
 }

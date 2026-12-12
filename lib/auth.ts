@@ -1,8 +1,9 @@
 import "server-only"
 import { betterAuth } from "better-auth"
 import { mongodbAdapter } from "better-auth/adapters/mongodb"
+import { createAuthMiddleware } from "better-auth/api"
 import { nextCookies } from "better-auth/next-js"
-import { mongoClient, DB_NAME } from "@/lib/db"
+import { connectClient, mongoClient, DB_NAME } from "@/lib/db"
 
 const googleConfigured =
   !!process.env.GOOGLE_AUTH_CLIENT_ID && !!process.env.GOOGLE_AUTH_CLIENT_SECRET
@@ -21,6 +22,12 @@ export const auth = betterAuth({
         },
       }
     : {},
+  hooks: {
+    // Runs before every auth call, so sign-in recovers after a database outage.
+    before: createAuthMiddleware(async () => {
+      await connectClient()
+    }),
+  },
   // nextCookies must be the last plugin: it lets server actions set auth cookies.
   plugins: [nextCookies()],
 })

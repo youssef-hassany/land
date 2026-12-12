@@ -1,6 +1,6 @@
 import "server-only"
 import { GridFSBucket, ObjectId } from "mongodb"
-import { connectDb, mongoClient, DB_NAME } from "@/lib/db"
+import { connectClient, connectDb, mongoClient, DB_NAME } from "@/lib/db"
 import { Site } from "@/lib/models/site"
 import { UPLOAD_URL_PREFIX, uploadIdFromUrl, type PortfolioData } from "@/lib/schema"
 
@@ -40,6 +40,7 @@ export async function saveUpload(ownerId: string, bytes: Uint8Array): Promise<st
   if (!contentType) throw new UploadError("Only PNG, JPEG, WebP or GIF images are allowed")
   if (bytes.byteLength > MAX_UPLOAD_BYTES) throw new UploadError("Image is too large (max 4 MB)")
 
+  await connectClient()
   const files = mongoClient.db(DB_NAME).collection("uploads.files")
   if ((await files.countDocuments({ "metadata.ownerId": ownerId })) >= MAX_UPLOADS_PER_USER) {
     // Try to make room before refusing.
@@ -63,6 +64,7 @@ export async function saveUpload(ownerId: string, bytes: Uint8Array): Promise<st
 export async function readUpload(id: string) {
   if (!ObjectId.isValid(id)) return null
   const _id = new ObjectId(id)
+  await connectClient()
   const file = await mongoClient.db(DB_NAME).collection("uploads.files").findOne({ _id })
   if (!file) return null
   const chunks: Buffer[] = []
@@ -81,7 +83,7 @@ export function uploadIdsIn(data: Partial<PortfolioData> | undefined): string[] 
 
 /** Deletes ownerId's uploads that no site of theirs uses anymore (after a grace period). */
 export async function cleanupUploads(ownerId: string) {
-  await connectDb()
+  await Promise.all([connectDb(), connectClient()])
   const sites = await Site.find({ ownerId }).select("data").lean<{ data?: PortfolioData }[]>()
   const used = new Set(sites.flatMap((s) => uploadIdsIn(s.data)))
 
