@@ -17,7 +17,7 @@ export default function NewSitePage() {
         <div className="mt-6 block-card p-6 sm:p-8">
           <h1 className="font-heading text-2xl font-semibold tracking-tight">Create a website</h1>
           <p className="mt-1 mb-8 text-muted-foreground">
-            Name it and choose its address. You&apos;ll add your details next.
+            Choose what it&apos;s for, name it and pick an address. You&apos;ll add your details next.
           </p>
           <NewSiteForm origin={APP_HOST} />
         </div>

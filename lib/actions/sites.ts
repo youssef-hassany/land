@@ -12,7 +12,7 @@ import { PUBLISHED_LIST_TAG, siteTag } from "@/lib/sites"
 import { cleanupUploads } from "@/lib/uploads"
 import { checkSlug } from "@/lib/slugs"
 import { portfolioSchema, siteNameSchema, emptyPortfolio, type PortfolioData } from "@/lib/schema"
-import { DEFAULT_THEME_ID, isThemeId } from "@/themes/registry"
+import { defaultThemeId, isThemeId } from "@/themes/registry"
 
 export type CreateSiteState = {
   error?: string
@@ -26,6 +26,7 @@ function isDuplicateKey(err: unknown) {
 
 export async function createSite(_prev: CreateSiteState, formData: FormData): Promise<CreateSiteState> {
   const user = await requireUser()
+  const kind = formData.get("kind") === "brand" ? "brand" : "portfolio"
   const values = {
     name: String(formData.get("name") ?? ""),
     slug: String(formData.get("slug") ?? ""),
@@ -49,9 +50,12 @@ export async function createSite(_prev: CreateSiteState, formData: FormData): Pr
       ownerId: user.id,
       name: name.data,
       slug: slug.slug,
-      theme: DEFAULT_THEME_ID,
+      theme: defaultThemeId(kind),
       published: false,
-      data: { ...emptyPortfolio, profile: { ...emptyPortfolio.profile, name: user.name } },
+      data: {
+        ...emptyPortfolio,
+        profile: { ...emptyPortfolio.profile, name: kind === "brand" ? name.data : user.name },
+      },
     })
     id = site._id.toString()
   } catch (err) {

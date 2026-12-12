@@ -7,7 +7,7 @@ import Billboard, { meta as billboardMeta } from "./billboard"
 
 /**
  * All available themes. To add yours, import it above and add one line here.
- * The first theme is the default for new sites.
+ * New sites start on the first theme of the kind the user picks.
  */
 export const themes: Theme[] = [
   { meta: minimalMeta, Component: Minimal },
@@ -15,8 +15,6 @@ export const themes: Theme[] = [
   { meta: terminalMeta, Component: Terminal },
   { meta: billboardMeta, Component: Billboard },
 ]
-
-export const DEFAULT_THEME_ID = themes[0]!.meta.id
 
 export function getTheme(id: string): Theme {
   return themes.find((t) => t.meta.id === id) ?? themes[0]!
@@ -28,4 +26,9 @@ export function isThemeId(id: string) {
 
 export function themeKind(id: string): ThemeKind {
   return getTheme(id).meta.kind ?? "portfolio"
+}
+
+/** The theme a new site of this kind starts with. */
+export function defaultThemeId(kind: ThemeKind) {
+  return (themes.find((t) => (t.meta.kind ?? "portfolio") === kind) ?? themes[0]!).meta.id
 }

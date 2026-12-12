@@ -56,7 +56,7 @@ People can switch between the two kinds at any time, so a brand theme must still
 
 1. **Create a folder** `themes/<your-theme-id>/` with an `index.tsx`. Use lowercase letters and dashes for the id.
 2. **Export `meta`** (a `ThemeMeta`) and a **default component** that takes `ThemeProps`. Copy `themes/minimal/index.tsx` as a starting point.
-3. **Register it** in `themes/registry.ts` with one import and one line in the `themes` array. Don't reorder existing themes: the first one is the default for new sites.
+3. **Register it** in `themes/registry.ts` with one import and one line in the `themes` array. Don't reorder existing themes: new sites start on the first theme of the kind the user picks (portfolio or brand).
 4. **Preview it** at http://localhost:3000/themes/your-theme-id. It uses `themes/sample-data.ts`.
 5. **Test it with real use:** sign in, create a site, switch to your theme in the editor's **Design** tab, and try the desktop and mobile previews.
 
