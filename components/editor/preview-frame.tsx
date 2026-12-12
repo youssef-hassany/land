@@ -66,6 +66,19 @@ export function PreviewFrame({ device, children }: { device: Device; children: R
     return () => mo.disconnect()
   }, [doc])
 
+  // In-page links (#about) would leave the blank iframe document, so scroll to their target instead.
+  useEffect(() => {
+    if (!doc) return
+    const onClick = (e: MouseEvent) => {
+      const href = (e.target as Element).closest?.('a[href^="#"]')?.getAttribute("href")
+      if (!href) return
+      e.preventDefault()
+      doc.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth" })
+    }
+    doc.addEventListener("click", onClick)
+    return () => doc.removeEventListener("click", onClick)
+  }, [doc])
+
   const width = DEVICE_WIDTH[device]
   const mobile = device === "mobile"
   // Desktop: fill the pane at 1280px wide. Mobile: a 390x844 phone that fits inside the pane.

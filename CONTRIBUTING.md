@@ -37,6 +37,21 @@ data.skills     // string[]
 
 All fields are strings (or arrays) and **any of them may be empty**. `profile.avatar` and `projects[].image` are either a full `https://` URL or an image uploaded to Land, like `/api/uploads/<id>`. Both work as an `<img src>`. `start` and `end` are free text ("2021", "Jan 2021"…). An empty `end` means "present".
 
+### Portfolio or brand?
+
+Themes present a person by default. If yours is a landing page for a company or product, add `kind: "brand"` to its `meta` (see `themes/billboard`). The data has the same shape, but Land then changes the editor's labels, the sample content and the search metadata, and these fields mean something else:
+
+| Field | In a brand theme |
+|---|---|
+| `profile.name`, `headline`, `avatar`, `bio` | Brand name, tagline, logo, about |
+| `links` | The first one is the main button, the rest are normal links |
+| `projects` | Products and services |
+| `skills` | Highlights, like "Free delivery" |
+| `experience` | Milestones: `role` is the title, `company` an optional partner |
+| `education` | Recognition: `degree` is the award, `school` who gave it |
+
+People can switch between the two kinds at any time, so a brand theme must still make sense with a person's content.
+
 ### Step by step
 
 1. **Create a folder** `themes/<your-theme-id>/` with an `index.tsx`. Use lowercase letters and dashes for the id.

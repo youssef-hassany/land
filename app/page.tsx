@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "Who is Land for?",
-    a: "Anyone who needs a personal website: developers, designers, writers, students and job seekers who want one link that shows their work.",
+    a: "Anyone who needs a personal website: developers, designers, writers, students and job seekers who want one link that shows their work. Small brands can use it too, with a landing page theme made for products and services.",
   },
   {
     q: "Can I change my theme later?",
@@ -167,8 +167,8 @@ export default function Home() {
         </section>
 
         <section className="mx-auto max-w-6xl px-6 pb-24">
-          <h2 className="mb-8 font-heading text-3xl font-semibold tracking-tight">Portfolio themes</h2>
-          <div className="grid gap-8 md:grid-cols-3">
+          <h2 className="mb-8 font-heading text-3xl font-semibold tracking-tight">Themes for portfolios and brands</h2>
+          <div className="grid gap-8 md:grid-cols-2">
             {themes.map(({ meta }) => (
               <ThemeCard key={meta.id} meta={meta} />
             ))}

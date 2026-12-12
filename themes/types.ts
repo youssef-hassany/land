@@ -9,6 +9,13 @@ export type ThemeProps = {
   data: PortfolioData
 }
 
+/**
+ * Who a theme is for. "portfolio" themes present a person, "brand" themes
+ * present a company or product. Both get the same data; the editor's labels,
+ * the sample content and the search metadata adapt.
+ */
+export type ThemeKind = "portfolio" | "brand"
+
 export type ThemeMeta = {
   /** Unique, URL-safe id. Must match the theme's folder name. */
   id: string
@@ -20,6 +27,8 @@ export type ThemeMeta = {
   author: string
   /** Swatch colors used in the theme picker: [background, text, accent]. */
   swatch: [string, string, string]
+  /** Defaults to "portfolio". */
+  kind?: ThemeKind
 }
 
 export type Theme = {

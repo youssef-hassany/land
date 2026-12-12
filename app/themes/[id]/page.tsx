@@ -5,7 +5,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeftIcon } from "lucide-react"
 import { pageMetadata } from "@/lib/seo"
 import { themes } from "@/themes/registry"
-import { sampleData } from "@/themes/sample-data"
+import { sampleDataFor } from "@/themes/sample-data"
 import { Button } from "@/components/ui/button"
 
 // Every theme is known at build time, so these pages are fully static.
@@ -17,9 +17,10 @@ export async function generateMetadata(props: PageProps<"/themes/[id]">): Promis
   const { id } = await props.params
   const theme = themes.find((t) => t.meta.id === id)
   if (!theme) return { title: "Theme not found", robots: { index: false } }
+  const brand = theme.meta.kind === "brand"
   return pageMetadata({
-    title: `${theme.meta.name}: Free Portfolio Theme · Land`,
-    description: `${theme.meta.description} Preview the ${theme.meta.name} portfolio theme and use it for your own website, free.`,
+    title: `${theme.meta.name}: Free ${brand ? "Landing Page" : "Portfolio"} Theme · Land`,
+    description: `${theme.meta.description} Preview the ${theme.meta.name} ${brand ? "landing page" : "portfolio"} theme and use it for your own website, free.`,
     path: `/themes/${id}`,
     ownImage: true,
   })
@@ -53,7 +54,7 @@ async function ThemePreview({ params }: { params: Promise<{ id: string }> }) {
           </Button>
         </div>
       </div>
-      <Component data={sampleData} />
+      <Component data={sampleDataFor(meta.kind)} />
     </>
   )
 }

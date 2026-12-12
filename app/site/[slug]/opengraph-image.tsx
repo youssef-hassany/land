@@ -16,9 +16,10 @@ import type { PortfolioData } from "@/lib/schema"
 import { uploadIdFromUrl } from "@/lib/schema"
 import { getPublishedSite } from "@/lib/sites"
 import { readUpload } from "@/lib/uploads"
+import { themeKind } from "@/themes/registry"
 import { initials } from "@/themes/utils"
 
-export const alt = "Portfolio preview"
+export const alt = "Site preview"
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 
@@ -27,13 +28,19 @@ export const contentType = OG_CONTENT_TYPE
  * Photos linked from other sites are skipped: the server shouldn't fetch
  * addresses that users type in.
  */
-async function avatarDataUrl(url: string) {
+async function avatarDataUrl(url: string, logo: boolean) {
   const id = uploadIdFromUrl(url)
   if (!id) return null
   try {
     const file = await readUpload(id)
     if (!file) return null
-    const png = await sharp(file.bytes).rotate().resize(320, 320, { fit: "cover" }).png().toBuffer()
+    // Logos are often wide or transparent: fit them whole on white instead of cropping.
+    const png = await sharp(file.bytes)
+      .rotate()
+      .resize(320, 320, { fit: logo ? "contain" : "cover", background: "#ffffff" })
+      .flatten({ background: "#ffffff" })
+      .png()
+      .toBuffer()
     return `data:image/png;base64,${png.toString("base64")}`
   } catch {
     return null
@@ -63,7 +70,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const name = clip(site.data.profile.name || site.name, 48)
   let image: Response
   try {
-    image = await renderSite(name, site.data)
+    image = await renderSite(name, site.data, themeKind(site.theme) === "brand")
   } catch (err) {
     // A preview without the person's name beats a broken one.
     console.error("Share image failed, using a plain one", err)
@@ -80,13 +87,13 @@ async function renderPlain() {
       <GridBackground />
       <div style={{ position: "relative", display: "flex", flexDirection: "column", width: "100%", alignItems: "center", justifyContent: "center", gap: 24 }}>
         <Wordmark symbol={await landSymbol()} size={110} />
-        <div style={{ display: "flex", fontSize: 36, fontWeight: 500, color: BRAND.green }}>A portfolio made with Land</div>
+        <div style={{ display: "flex", fontSize: 36, fontWeight: 500, color: BRAND.green }}>Made with Land</div>
       </div>
     </>,
   )
 }
 
-async function renderSite(name: string, { profile, skills }: PortfolioData) {
+async function renderSite(name: string, { profile, skills }: PortfolioData, brand: boolean) {
   if (!canRenderText(name)) return renderPlain()
   const headline = clip(profile.headline, 80)
   const location = clip(profile.location, 50)
@@ -95,7 +102,7 @@ async function renderSite(name: string, { profile, skills }: PortfolioData) {
 
   const [symbol, avatar, monogramEl, nameEl, headlineEl, locationEl] = await Promise.all([
     landSymbol(),
-    avatarDataUrl(profile.avatar),
+    avatarDataUrl(profile.avatar, brand),
     ogText(monogram, { size: 104, color: "#ffffff", bold: true, width: 240 }),
     ogText(name, { size: name.length > 30 ? 60 : name.length > 18 ? 72 : 88, color: BRAND.forest, bold: true, width: TEXT_WIDTH, lineHeight: 1.05 }),
     headline && canRenderText(headline) ? ogText(headline, { size: 34, color: BRAND.green, width: TEXT_WIDTH, lineHeight: 1.3 }) : null,

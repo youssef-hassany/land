@@ -20,8 +20,8 @@ import {
 import type { PortfolioData } from "@/lib/schema"
 import type { SiteDetail } from "@/lib/sites"
 import { deleteSite, saveSite, setSitePublished } from "@/lib/actions/sites"
-import { getTheme } from "@/themes/registry"
-import { sampleData } from "@/themes/sample-data"
+import { getTheme, themeKind } from "@/themes/registry"
+import { sampleDataFor } from "@/themes/sample-data"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -69,6 +69,7 @@ export function SiteEditor({ site, baseUrl, host }: { site: SiteDetail; baseUrl:
 
   const dirty = useMemo(() => JSON.stringify(draft) !== saved, [draft, saved])
   const { Component: ThemeComponent } = getTheme(draft.theme)
+  const kind = themeKind(draft.theme)
 
   const save = useCallback(
     () =>
@@ -250,22 +251,25 @@ export function SiteEditor({ site, baseUrl, host }: { site: SiteDetail; baseUrl:
               <TabsTrigger value="design">Design</TabsTrigger>
             </TabsList>
             <TabsContent value="content" className="pt-2">
-              <ResumeImport
-                onImport={(data) => {
-                  // Keep the user's photo: a resume file doesn't carry one.
-                  setDraft({ ...draft, data: { ...data, profile: { ...data.profile, avatar: draft.data.profile.avatar } } })
-                  setFormKey((k) => k + 1)
-                  toast.success("Resume imported", { description: "Review the details, then click Save." })
-                }}
-              />
-              <ContentForm key={formKey} data={draft.data} onChange={(data) => setDraft({ ...draft, data })} />
+              {/* A resume describes a person, so it has no place on a brand's page. */}
+              {kind === "portfolio" && (
+                <ResumeImport
+                  onImport={(data) => {
+                    // Keep the user's photo: a resume file doesn't carry one.
+                    setDraft({ ...draft, data: { ...data, profile: { ...data.profile, avatar: draft.data.profile.avatar } } })
+                    setFormKey((k) => k + 1)
+                    toast.success("Resume imported", { description: "Review the details, then click Save." })
+                  }}
+                />
+              )}
+              <ContentForm key={formKey} kind={kind} data={draft.data} onChange={(data) => setDraft({ ...draft, data })} />
               <p className="mt-6 text-center text-xs text-muted-foreground">
                 Want example content?{" "}
                 <button
                   type="button"
                   className="font-medium text-primary hover:underline"
                   onClick={() => {
-                    setDraft({ ...draft, data: sampleData })
+                    setDraft({ ...draft, data: sampleDataFor(kind) })
                     setFormKey((k) => k + 1)
                   }}
                 >

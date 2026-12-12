@@ -2,7 +2,7 @@ import { cacheLife } from "next/cache"
 import { BRAND, GridBackground, OG_CONTENT_TYPE, OG_SIZE, Wordmark, landSymbol, renderOg } from "@/lib/og"
 import { themes } from "@/themes/registry"
 
-export const alt = "A portfolio theme for Land, the free portfolio website builder"
+export const alt = "A theme for Land, the free portfolio website builder"
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 
@@ -30,7 +30,7 @@ async function draw(id: string) {
         <div style={{ display: "flex", flexDirection: "column", flex: 1, gap: 28 }}>
           <Wordmark symbol={symbol} size={38} />
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <span style={{ fontSize: 26, fontWeight: 500, color: BRAND.green }}>Portfolio theme</span>
+            <span style={{ fontSize: 26, fontWeight: 500, color: BRAND.green }}>{meta.kind === "brand" ? "Landing page theme" : "Portfolio theme"}</span>
             <span style={{ fontFamily: "Figtree", fontWeight: 700, fontSize: 92, letterSpacing: -3, lineHeight: 1 }}>{meta.name}</span>
             <span style={{ fontSize: 30, color: "#3f5a4e", maxWidth: 560 }}>{meta.description}</span>
           </div>

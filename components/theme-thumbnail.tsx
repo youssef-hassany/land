@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { getTheme } from "@/themes/registry"
-import { sampleData } from "@/themes/sample-data"
+import { sampleDataFor } from "@/themes/sample-data"
 import type { PortfolioData } from "@/lib/schema"
 import { cn } from "@/lib/utils"
 
@@ -11,7 +11,7 @@ const RENDER_WIDTH = 1280
 /** A scaled-down, non-interactive render of a theme, used for previews in grids. */
 export function ThemeThumbnail({
   themeId,
-  data = sampleData,
+  data,
   className,
 }: {
   themeId: string
@@ -20,7 +20,7 @@ export function ThemeThumbnail({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
-  const { Component } = getTheme(themeId)
+  const { Component, meta } = getTheme(themeId)
 
   useEffect(() => {
     const el = ref.current
@@ -40,7 +40,7 @@ export function ThemeThumbnail({
           className="pointer-events-none absolute top-0 left-0 origin-top-left select-none"
           style={{ width: RENDER_WIDTH, transform: `scale(${scale})` }}
         >
-          <Component data={data} />
+          <Component data={data ?? sampleDataFor(meta.kind)} />
         </div>
       )}
     </div>
