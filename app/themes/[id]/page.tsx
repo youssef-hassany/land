@@ -54,7 +54,7 @@ async function ThemePreview({ params }: { params: Promise<{ id: string }> }) {
           </Button>
         </div>
       </div>
-      <Component data={sampleDataFor(meta.kind)} />
+      <Component data={sampleDataFor(theme)} />
     </>
   )
 }

@@ -20,7 +20,8 @@ export function ThemeThumbnail({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
-  const { Component, meta } = getTheme(themeId)
+  const theme = getTheme(themeId)
+  const { Component } = theme
 
   useEffect(() => {
     const el = ref.current
@@ -40,7 +41,7 @@ export function ThemeThumbnail({
           className="pointer-events-none absolute top-0 left-0 origin-top-left select-none"
           style={{ width: RENDER_WIDTH, transform: `scale(${scale})` }}
         >
-          <Component data={data ?? sampleDataFor(meta.kind)} />
+          <Component data={data ?? sampleDataFor(theme)} />
         </div>
       )}
     </div>

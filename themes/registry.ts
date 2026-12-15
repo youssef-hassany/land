@@ -1,9 +1,11 @@
 import type { Theme, ThemeKind } from "./types"
+import { clothingSampleData } from "./sample-data"
 
 import Minimal, { meta as minimalMeta } from "./minimal"
 import Editorial, { meta as editorialMeta } from "./editorial"
 import Terminal, { meta as terminalMeta } from "./terminal"
 import Billboard, { meta as billboardMeta } from "./billboard"
+import Selvedge, { meta as selvedgeMeta } from "./selvedge"
 
 /**
  * All available themes. To add yours, import it above and add one line here.
@@ -14,6 +16,7 @@ export const themes: Theme[] = [
   { meta: editorialMeta, Component: Editorial },
   { meta: terminalMeta, Component: Terminal },
   { meta: billboardMeta, Component: Billboard },
+  { meta: selvedgeMeta, Component: Selvedge, sample: clothingSampleData },
 ]
 
 export function getTheme(id: string): Theme {

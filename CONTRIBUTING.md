@@ -39,7 +39,7 @@ All fields are strings (or arrays) and **any of them may be empty**. `profile.av
 
 ### Portfolio or brand?
 
-Themes present a person by default. If yours is a landing page for a company or product, add `kind: "brand"` to its `meta` (see `themes/billboard`). The data has the same shape, but Land then changes the editor's labels, the sample content and the search metadata, and these fields mean something else:
+Themes present a person by default. If yours is a landing page for a company or product, add `kind: "brand"` to its `meta` (see `themes/billboard` and `themes/selvedge`). The data has the same shape, but Land then changes the editor's labels, the sample content and the search metadata, and these fields mean something else:
 
 | Field | In a brand theme |
 |---|---|
@@ -57,7 +57,7 @@ People can switch between the two kinds at any time, so a brand theme must still
 1. **Create a folder** `themes/<your-theme-id>/` with an `index.tsx`. Use lowercase letters and dashes for the id.
 2. **Export `meta`** (a `ThemeMeta`) and a **default component** that takes `ThemeProps`. Copy `themes/minimal/index.tsx` as a starting point.
 3. **Register it** in `themes/registry.ts` with one import and one line in the `themes` array. Don't reorder existing themes: new sites start on the first theme of the kind the user picks (portfolio or brand).
-4. **Preview it** at http://localhost:3000/themes/your-theme-id. It uses `themes/sample-data.ts`.
+4. **Preview it** at http://localhost:3000/themes/your-theme-id. It uses `themes/sample-data.ts`. If the default content doesn't suit your theme, add your own there and pass it as `sample` in the registry (see `selvedge`).
 5. **Test it with real use:** sign in, create a site, switch to your theme in the editor's **Design** tab, and try the desktop and mobile previews.
 
 ### Rules for themes

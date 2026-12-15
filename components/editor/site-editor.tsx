@@ -269,7 +269,7 @@ export function SiteEditor({ site, baseUrl, host }: { site: SiteDetail; baseUrl:
                   type="button"
                   className="font-medium text-primary hover:underline"
                   onClick={() => {
-                    setDraft({ ...draft, data: sampleDataFor(kind) })
+                    setDraft({ ...draft, data: sampleDataFor(getTheme(draft.theme)) })
                     setFormKey((k) => k + 1)
                   }}
                 >
