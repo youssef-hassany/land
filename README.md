@@ -104,7 +104,7 @@ themes/
   types.ts                 ThemeProps and ThemeMeta
   sample-data.ts           Demo content
   utils.ts                 Shared helpers for themes
-  minimal/ editorial/ terminal/ billboard/
+  minimal/ editorial/ terminal/ billboard/ selvedge/
 ```
 
 ## Contributing a theme

@@ -34,4 +34,6 @@ export type ThemeMeta = {
 export type Theme = {
   meta: ThemeMeta
   Component: ComponentType<ThemeProps>
+  /** Demo content for this theme, when the default for its kind doesn't fit. */
+  sample?: PortfolioData
 }

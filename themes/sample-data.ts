@@ -1,5 +1,5 @@
 import type { PortfolioData } from "@/lib/schema"
-import type { ThemeKind } from "./types"
+import type { Theme } from "./types"
 
 /**
  * Demo content used by the /themes gallery and as a starting point in the editor.
@@ -144,6 +144,83 @@ export const brandSampleData: PortfolioData = {
   skills: ["Roasted twice a week", "Shipped within a day", "Bought direct from growers"],
 }
 
-export function sampleDataFor(kind: ThemeKind | undefined) {
-  return kind === "brand" ? brandSampleData : sampleData
+/** Demo content for clothing themes: a made-up linen and denim label. */
+export const clothingSampleData: PortfolioData = {
+  profile: {
+    name: "Marsa",
+    headline: "Clothes cut for warm days.",
+    bio: "Marsa makes everyday clothes in linen, cotton and washed denim. We cut small runs in our own workshop, so every piece is checked by the person who sewed it.\n\nWhen something wears out, send it back. We mend it for free.",
+    avatar: "",
+    location: "Made in Alexandria, Egypt",
+    email: "hello@example.com",
+  },
+  links: [
+    { label: "Shop now", url: "https://example.com/shop" },
+    { label: "Instagram", url: "https://example.com/instagram" },
+    { label: "Size guide", url: "https://example.com/sizes" },
+    { label: "Stockists", url: "https://example.com/stockists" },
+  ],
+  experience: [
+    {
+      role: "Two sewing machines",
+      company: "",
+      location: "",
+      start: "2018",
+      end: "",
+      description: "We started with one shirt pattern and sold it to friends.",
+    },
+    {
+      role: "Our own workshop",
+      company: "",
+      location: "Alexandria",
+      start: "2021",
+      end: "",
+      description: "Cutting, sewing and mending moved under one roof.",
+    },
+    {
+      role: "The first denim run",
+      company: "",
+      location: "",
+      start: "2024",
+      end: "",
+      description: "Sixty jackets, washed by hand and numbered inside the collar.",
+    },
+  ],
+  projects: [
+    {
+      name: "The Harbor Shirt",
+      description: "Our first pattern, and still the one we wear most. Loose through the body, with a soft collar.",
+      url: "https://example.com/harbor-shirt",
+      image: "",
+      tags: ["Linen", "XS to XXL"],
+    },
+    {
+      name: "Wide Trousers",
+      description: "High waist, deep pockets, and a hem you can roll.",
+      url: "https://example.com/wide-trousers",
+      image: "",
+      tags: ["Cotton twill"],
+    },
+    {
+      name: "Work Jacket",
+      description: "Washed denim that softens with every wear.",
+      url: "https://example.com/work-jacket",
+      image: "",
+      tags: ["Denim"],
+    },
+    {
+      name: "Panel Skirt",
+      description: "Six panels, an easy waistband, and plenty of movement.",
+      url: "https://example.com/panel-skirt",
+      image: "",
+      tags: ["Linen"],
+    },
+  ],
+  education: [],
+  skills: ["Natural fibres only", "Cut and sewn in small runs", "Free repairs for life", "Wash cold, dry in the shade"],
+}
+
+/** The demo content that suits a theme. */
+export function sampleDataFor({ meta, sample }: Theme) {
+  return sample ?? (meta.kind === "brand" ? brandSampleData : sampleData)
 }
