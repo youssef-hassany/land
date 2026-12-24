@@ -1,0 +1,52 @@
+/* Petals open ring by ring, from the heart outwards. */
+.ring {
+  animation: open 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.turn {
+  /* On the <svg> itself, not a group inside it, so the browser doesn't redraw the petals every frame. */
+  animation: turn 160s linear infinite;
+  animation-play-state: var(--loop, running);
+  will-change: transform;
+}
+.sway {
+  animation: sway 5s ease-in-out infinite alternate;
+  animation-play-state: var(--loop, running);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.bloom {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.plot:hover .bloom {
+  transform: rotate(24deg) scale(1.1);
+}
+
+@keyframes open {
+  from {
+    transform: scale(0.12) rotate(-50deg);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .turn,
+  .sway {
+    animation: none;
+  }
+  .bloom {
+    transition: none;
+  }
+}

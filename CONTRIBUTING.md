@@ -39,7 +39,7 @@ All fields are strings (or arrays) and **any of them may be empty**. `profile.av
 
 ### Portfolio or brand?
 
-Themes present a person by default. If yours is a landing page for a company or product, add `kind: "brand"` to its `meta` (see `themes/billboard` and `themes/selvedge`). The data has the same shape, but Land then changes the editor's labels, the sample content and the search metadata, and these fields mean something else:
+Themes present a person by default. If yours is a landing page for a company or product, add `kind: "brand"` to its `meta` (see `themes/billboard`, `themes/selvedge`, `themes/grand` and `themes/dahlia`). The data has the same shape, but Land then changes the editor's labels, the sample content and the search metadata, and these fields mean something else:
 
 | Field | In a brand theme |
 |---|---|
@@ -68,10 +68,12 @@ So themes work everywhere (server, editor preview, gallery thumbnails):
 - **No hooks or browser APIs by default.** If you really need interactivity, put it in a small child component with `"use client"`.
 - **Style with Tailwind classes** and use fixed colors (`bg-white`, `text-stone-900`, `bg-[#0b0f0c]`). Don't use the app's tokens like `bg-background` or `text-primary`: those belong to Land's UI and can change.
 - **Set your own background** on the root element, usually with `min-h-screen`.
-- **Fonts:** load them with `next/font/google` inside your theme file and apply the font's `variable` class on your root element (see `themes/editorial`).
+- **Fonts:** load them with `next/font/google` inside your theme file and apply the font's `variable` class on your root element (see `themes/editorial`). Pass `preload: false`: every theme is loaded with the app, so preloaded fonts slow down sites that don't use them.
+- **Animation:** keep it in a CSS module next to your theme (see `themes/horizon`). Animate `transform` and `opacity`, turn everything off under `prefers-reduced-motion`, and give endless animations `animation-play-state: var(--loop, running)` so thumbnails can pause them. To turn a large drawing, animate the `<svg>` element, not a group inside it.
+- **Generated artwork:** use `seeded()` instead of `Math.random()` and `round()` for coordinates, so the server and the browser draw the same picture. Prefix SVG ids with your theme's id.
 - **Images:** use a plain `<img>`, because users paste URLs from any domain. Add `/* eslint-disable @next/next/no-img-element */` at the top of the file.
 - **Links:** external links should use `target="_blank" rel="noreferrer"`.
-- **Use the helpers** in `themes/utils.ts`: `visible(data)` drops blank list items, `formatRange(start, end)` formats dates, `initials(name)` and `prettyUrl(url)` do what they say.
+- **Use the helpers** in `themes/utils.ts`: `visible(data)` drops blank list items, `formatRange(start, end)` formats dates, `initials(name)` and `prettyUrl(url)` do what they say. `seeded(seed)` and `round(value)` are for generated artwork.
 
 ### Theme checklist
 

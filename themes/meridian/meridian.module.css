@@ -1,0 +1,42 @@
+/* The sky turns once every ten minutes; constellations draw themselves on hover. */
+.sky {
+  /* On the <svg> itself, not a group inside it, so the browser doesn't redraw the stars every frame. */
+  animation: turn 600s linear infinite;
+  animation-play-state: var(--loop, running);
+  will-change: transform;
+}
+.chart {
+  animation: appear 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.figure {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.card:hover .figure {
+  animation: draw 1.8s cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(14deg);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .chart,
+  .card:hover .figure {
+    animation: none;
+  }
+}
