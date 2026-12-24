@@ -38,7 +38,8 @@ export function ThemeThumbnail({
       {scale > 0 && (
         <div
           inert
-          className="pointer-events-none absolute top-0 left-0 origin-top-left select-none"
+          // --loop: themes pause their endless animations here, so a page full of thumbnails stays light.
+          className="pointer-events-none absolute top-0 left-0 origin-top-left select-none [--loop:paused]"
           style={{ width: RENDER_WIDTH, transform: `scale(${scale})` }}
         >
           <Component data={data ?? sampleDataFor(theme)} />

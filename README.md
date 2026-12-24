@@ -18,7 +18,7 @@ There's no magic under the hood: **your data is stored once, and a theme renders
 - Email/password and Google sign-in
 - A dashboard with all your sites
 - A side-by-side editor with a live desktop and mobile preview
-- Themes you can switch anytime without losing content: portfolios for people, and a landing page for brands
+- Themes you can switch anytime without losing content: portfolios for people, and landing pages for brands
 - Import from a resume (PDF or Word): a rule-based parser fills in the form, you review before anything changes
 - Photo and project image uploads, resized in the browser and stored in Cloudflare R2 (or in MongoDB if you don't set up R2)
 - Published sites at `/site/<slug>`, cached and refreshed instantly when you save
@@ -104,7 +104,8 @@ themes/
   types.ts                 ThemeProps and ThemeMeta
   sample-data.ts           Demo content
   utils.ts                 Shared helpers for themes
-  minimal/ editorial/ terminal/ billboard/ selvedge/
+  minimal/ editorial/ terminal/ horizon/ meridian/ long-play/   Portfolio themes
+  billboard/ selvedge/ grand/ dahlia/                           Brand themes
 ```
 
 ## Contributing a theme

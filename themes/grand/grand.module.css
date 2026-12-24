@@ -1,0 +1,88 @@
+/* Rooms light up, flags wave, and shutters swing open as they scroll into view. */
+.light {
+  animation: light 14s steps(1) infinite;
+  animation-play-state: var(--loop, running);
+}
+.flag {
+  animation: wave 2.6s ease-in-out infinite alternate;
+  animation-play-state: var(--loop, running);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.frond {
+  animation: sway 6s ease-in-out infinite alternate;
+  animation-play-state: var(--loop, running);
+}
+.needle {
+  animation: arrive 2.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.window {
+  perspective: 900px;
+}
+.left {
+  transform-origin: 0 50%;
+  transform: rotateY(-128deg);
+}
+.right {
+  transform-origin: 100% 50%;
+  transform: rotateY(128deg);
+}
+
+@keyframes light {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes wave {
+  from {
+    transform: skewY(-7deg) scaleX(1);
+  }
+  to {
+    transform: skewY(8deg) scaleX(0.9);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes arrive {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .left,
+    .right {
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 48%;
+    }
+    @keyframes open {
+      from {
+        transform: rotateY(0deg);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light,
+  .flag,
+  .frond,
+  .needle {
+    animation: none;
+  }
+}

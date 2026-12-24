@@ -1,0 +1,52 @@
+/* Load: the sun comes up and the ridges settle. Scroll: near ridges move faster than far ones. */
+.sun {
+  animation: sunrise 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ridge {
+  animation: settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.shimmer {
+  animation: shimmer 5s ease-in-out infinite alternate;
+  animation-play-state: var(--loop, running);
+}
+
+@keyframes sunrise {
+  from {
+    transform: translateY(260px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(90px);
+  }
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .drift {
+    animation: drift linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100vh;
+  }
+  @keyframes drift {
+    to {
+      transform: translateY(var(--drift));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .ridge,
+  .shimmer,
+  .drift {
+    animation: none;
+  }
+}

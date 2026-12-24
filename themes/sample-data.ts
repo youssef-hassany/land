@@ -220,6 +220,156 @@ export const clothingSampleData: PortfolioData = {
   skills: ["Natural fibres only", "Cut and sewn in small runs", "Free repairs for life", "Wash cold, dry in the shade"],
 }
 
+/** Demo content for hospitality themes: a made-up seaside hotel. */
+export const hotelSampleData: PortfolioData = {
+  profile: {
+    name: "Hotel Amandine",
+    headline: "Stay by the sea, the old-fashioned way.",
+    bio: "Amandine has forty rooms, one lift, and a front door that has never been locked. We kept the brass keys, the striped awnings and the long breakfasts.\n\nThe rest is up to the sea.",
+    avatar: "",
+    location: "On the Corniche, Alexandria",
+    email: "hello@example.com",
+  },
+  links: [
+    { label: "Book a room", url: "https://example.com/book" },
+    { label: "Instagram", url: "https://example.com/instagram" },
+    { label: "How to find us", url: "https://example.com/map" },
+  ],
+  experience: [
+    {
+      role: "Opening night",
+      company: "",
+      location: "",
+      start: "1931",
+      end: "",
+      description: "Two hundred guests, one orchestra, and a power cut at midnight.",
+    },
+    {
+      role: "The pool",
+      company: "",
+      location: "",
+      start: "1968",
+      end: "",
+      description: "Dug by hand, tiled in green, and full by June.",
+    },
+    {
+      role: "Doors open again",
+      company: "",
+      location: "",
+      start: "2022",
+      end: "",
+      description: "After four years of repairs, every shutter was back on its hinges.",
+    },
+  ],
+  projects: [
+    {
+      name: "Sea View Rooms",
+      description: "Tall windows, linen sheets and the sound of the harbour. Ask for the third floor.",
+      url: "https://example.com/sea-view",
+      image: "",
+      tags: ["Two guests", "Breakfast included"],
+    },
+    {
+      name: "The Tower Suite",
+      description: "Up its own staircase, with a round bed and the best sunset in the city.",
+      url: "https://example.com/tower-suite",
+      image: "",
+      tags: ["Two guests", "Private terrace"],
+    },
+    {
+      name: "The Palm Court",
+      description: "Dinner under the lamps, from seven until the last table leaves.",
+      url: "https://example.com/palm-court",
+      image: "",
+      tags: ["Restaurant", "Open to everyone"],
+    },
+    {
+      name: "The Pool",
+      description: "Green tiles, striped parasols and cold lemonade.",
+      url: "",
+      image: "",
+      tags: ["Guests only"],
+    },
+  ],
+  education: [],
+  skills: ["Breakfast until noon", "Every room faces the sea", "Dogs sleep free", "Real brass keys"],
+}
+
+/** Demo content for floral themes: a made-up flower studio. */
+export const flowerSampleData: PortfolioData = {
+  profile: {
+    name: "Nada",
+    headline: "Flowers for no reason at all.",
+    bio: "Nada is Arabic for the dew on a petal. We are a small studio that grows, cuts and arranges flowers the way they look in a field: loose, bright and a little too much.",
+    avatar: "",
+    location: "Zamalek, Cairo",
+    email: "hello@example.com",
+  },
+  links: [
+    { label: "Send flowers", url: "https://example.com/shop" },
+    { label: "Instagram", url: "https://example.com/instagram" },
+    { label: "Weddings", url: "https://example.com/weddings" },
+  ],
+  experience: [
+    {
+      role: "A bucket on the pavement",
+      company: "",
+      location: "",
+      start: "2017",
+      end: "",
+      description: "Forty stems, sold before lunch.",
+    },
+    {
+      role: "Our own field",
+      company: "",
+      location: "",
+      start: "2020",
+      end: "",
+      description: "Two acres by the river, and a lot to learn about slugs.",
+    },
+    {
+      role: "The studio",
+      company: "",
+      location: "Zamalek",
+      start: "2023",
+      end: "",
+      description: "A high ceiling, a long table and a door that is always open.",
+    },
+  ],
+  projects: [
+    {
+      name: "The Weekly Bunch",
+      description: "Whatever is best that morning, tied by hand and at your door by noon.",
+      url: "https://example.com/weekly",
+      image: "",
+      tags: ["Delivery"],
+    },
+    {
+      name: "Weddings",
+      description: "Arches, tables and one very good bouquet. We take twelve a year.",
+      url: "https://example.com/weddings",
+      image: "",
+      tags: ["By appointment"],
+    },
+    {
+      name: "Single Stems",
+      description: "One perfect flower, wrapped in paper. Often that is enough.",
+      url: "https://example.com/stems",
+      image: "",
+      tags: ["In the studio"],
+    },
+    {
+      name: "Arranging Classes",
+      description: "Two hours, eight people, and an armful to take home.",
+      url: "",
+      image: "",
+      tags: ["Saturdays"],
+    },
+  ],
+  education: [],
+  skills: ["Cut at dawn", "Grown by us", "No plastic, ever", "Delivered by noon"],
+}
+
 /** The demo content that suits a theme. */
 export function sampleDataFor({ meta, sample }: Theme) {
   return sample ?? (meta.kind === "brand" ? brandSampleData : sampleData)

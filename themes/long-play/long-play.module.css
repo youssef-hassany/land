@@ -1,0 +1,37 @@
+/* The record slides out of its sleeve, then starts to spin. The light on the grooves stays still. */
+.disc {
+  animation: slide-out 1.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.spin {
+  animation: spin 7s 1.2s linear infinite;
+  animation-play-state: var(--loop, running);
+}
+.peek {
+  transform: translateX(9%);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.record:hover .peek,
+.record:focus-within .peek {
+  transform: translateX(42%) rotate(70deg);
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(var(--tucked)) rotate(-120deg);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .spin {
+    animation: none;
+  }
+  .peek {
+    transition: none;
+  }
+}
